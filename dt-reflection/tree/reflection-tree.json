@@ -1,0 +1,759 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "name": "The Daily Reflection Tree",
+    "description": "A deterministic end-of-day reflection tool covering Locus, Orientation, and Radius.",
+    "axes": ["Locus (Victim ↔ Victor)", "Orientation (Entitlement ↔ Contribution)", "Radius (Self-Centric ↔ Altrocentric)"],
+    "author": "DT Fellowship Candidate",
+    "signals": {
+      "axis1": ["internal", "external"],
+      "axis2": ["contribution", "entitlement"],
+      "axis3": ["altrocentric", "selfcentric"]
+    }
+  },
+  "nodes": [
+
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. You made it to the end of another day.\n\nThis isn't a performance review. No one will see your answers. This is just a quiet conversation between you and the person you're becoming.\n\nLet's take ten minutes and look at today — honestly.",
+      "options": null,
+      "target": "A1_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "Before we dig in — what's the first word that comes to mind when you think about today?",
+      "options": ["Productive", "Tough", "Mixed", "Frustrating", "Surprising"],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D1",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Productive|Surprising:A1_Q_AGENCY_HIGH",
+        "answer=Mixed:A1_Q_AGENCY_MID",
+        "answer=Tough|Frustrating:A1_Q_AGENCY_LOW"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_AGENCY_HIGH",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You said \"{A1_OPEN.answer}\" — sounds like the day had some momentum. When something went well, what was the real reason?",
+      "options": [
+        "I had prepared well and it showed",
+        "I made a quick call that changed direction",
+        "The team came through — it wasn't just me",
+        "Honestly, the timing was lucky"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D2_HIGH",
+      "parentId": "A1_Q_AGENCY_HIGH",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I had prepared well and it showed|I made a quick call that changed direction:A1_R_INT_STRONG",
+        "answer=The team came through — it wasn't just me|Honestly, the timing was lucky:A1_R_INT_SHARED"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_AGENCY_MID",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "A mixed day — some things landed, some didn't. When something went sideways, what was your first instinct?",
+      "options": [
+        "I looked at what I could still control",
+        "I felt annoyed at circumstances or people",
+        "I pushed through on my own",
+        "I paused and tried to understand what happened"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D2_MID",
+      "parentId": "A1_Q_AGENCY_MID",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I looked at what I could still control|I paused and tried to understand what happened:A1_R_INT_MODERATE",
+        "answer=I felt annoyed at circumstances or people|I pushed through on my own:A1_R_EXT_MODERATE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_AGENCY_LOW",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You said \"{A1_OPEN.answer}\" — rough days are real. When things got difficult, where did your mind go first?",
+      "options": [
+        "To what others failed to do",
+        "To how the situation was unfair",
+        "To what I could still do, even if small",
+        "I shut down and waited for it to pass"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D2_LOW",
+      "parentId": "A1_Q_AGENCY_LOW",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=To what I could still do, even if small:A1_R_INT_HIDDEN",
+        "answer=To what others failed to do|To how the situation was unfair|I shut down and waited for it to pass:A1_R_EXT_STRONG"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q_CHOICE",
+      "parentId": null,
+      "type": "question",
+      "text": "Think about one moment today where you had a choice in how to respond — even a small one. What did you actually do?",
+      "options": [
+        "I responded the way I wanted to, and it felt right",
+        "I reacted before I could think — and I'm not sure it helped",
+        "I held back something I wanted to say",
+        "I did what felt expected, not what I thought was best"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D3",
+      "parentId": "A1_Q_CHOICE",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I responded the way I wanted to, and it felt right:BRIDGE_1_2_A",
+        "answer=I reacted before I could think — and I'm not sure it helped|I held back something I wanted to say|I did what felt expected, not what I thought was best:BRIDGE_1_2_B"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_R_INT_STRONG",
+      "parentId": "A1_D2_HIGH",
+      "type": "reflection",
+      "text": "You owned the outcome — not the credit, the causation. You understand that preparation and decision-making are choices, not luck. That's agency, clearly seen.\n\nKeep that in mind as we go deeper.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_R_INT_SHARED",
+      "parentId": "A1_D2_HIGH",
+      "type": "reflection",
+      "text": "Giving credit to the team or circumstance isn't a sign of weakness — but notice: you recognized the team's role because you were paying attention. That's a kind of agency too.\n\nLet's look at a moment where agency was harder to find.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_R_INT_MODERATE",
+      "parentId": "A1_D2_MID",
+      "type": "reflection",
+      "text": "Even on a mixed day, you found something to steer. That's more than most people do. The reflex to look for your own lever — before blaming the situation — is worth naming.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_R_EXT_MODERATE",
+      "parentId": "A1_D2_MID",
+      "type": "reflection",
+      "text": "Frustration with people or circumstances is honest — some situations genuinely weren't yours to fix. But here's a smaller question: in that moment, was there anything, even tiny, that was yours to choose?\n\nWe'll come back to this.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:external"
+    },
+
+    {
+      "id": "A1_R_INT_HIDDEN",
+      "parentId": "A1_D2_LOW",
+      "type": "reflection",
+      "text": "A tough day — and your first instinct was still to look for what you could do. That's internal locus, not as a personality trait, but as a practice. It's easy to miss on hard days. You didn't miss it.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_R_EXT_STRONG",
+      "parentId": "A1_D2_LOW",
+      "type": "reflection",
+      "text": "Rough days have a way of narrowing vision. When things feel outside our control, we naturally look outward for explanation — and sometimes we're right. Other times, the feeling of powerlessness is a habit, not a fact.\n\nLet's look for a small moment of choice.",
+      "options": null,
+      "target": "A1_Q_CHOICE",
+      "signal": "axis1:external"
+    },
+
+    {
+      "id": "BRIDGE_1_2_A",
+      "parentId": "A1_D3",
+      "type": "bridge",
+      "text": "You navigated your choices today — actively, not passively. Now let's ask a different question.\n\nWhen you weren't reacting — when you had room to decide — what did you do with that room? Did you use it for yourself, or for someone else?",
+      "options": null,
+      "target": "A2_OPEN",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "BRIDGE_1_2_B",
+      "parentId": "A1_D3",
+      "type": "bridge",
+      "text": "Today had moments where you weren't fully in the driver's seat — and that's honest. Now let's shift the lens.\n\nInstead of how you handled the day, let's look at what you gave during it.",
+      "options": null,
+      "target": "A2_OPEN",
+      "signal": "axis1:external"
+    },
+
+    {
+      "id": "A2_OPEN",
+      "parentId": null,
+      "type": "question",
+      "text": "Think about one interaction you had today — with a colleague, a manager, a client, anyone. How would you honestly describe your role in it?",
+      "options": [
+        "I was helping them get something done",
+        "I was trying to get something I needed",
+        "I was mostly just doing what was asked of me",
+        "I was making sure I got credit for my part"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D1",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I was helping them get something done:A2_Q_CONTRIB_HIGH",
+        "answer=I was mostly just doing what was asked of me:A2_Q_CONTRIB_MID",
+        "answer=I was trying to get something I needed|I was making sure I got credit for my part:A2_Q_ENTITLE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_CONTRIB_HIGH",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "You were in helping mode. Was that help asked for, or did you offer it on your own?",
+      "options": [
+        "They asked and I made time for it",
+        "I noticed they needed it and stepped in",
+        "It was part of my job, but I went further than required",
+        "I helped because I'd want the same from others"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D2_CONTRIB",
+      "parentId": "A2_Q_CONTRIB_HIGH",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I noticed they needed it and stepped in|It was part of my job, but I went further than required:A2_R_CONTRIB_STRONG",
+        "answer=They asked and I made time for it|I helped because I'd want the same from others:A2_R_CONTRIB_MODERATE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_CONTRIB_MID",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "You did what was asked — fair. Was there a moment today where you could have done a bit more for someone, but didn't?",
+      "options": [
+        "Yes, and I knew it at the time",
+        "Maybe — I didn't fully notice until now",
+        "No, I was genuinely stretched thin",
+        "I'm not sure what more would have looked like"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D2_MID",
+      "parentId": "A2_Q_CONTRIB_MID",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes, and I knew it at the time|Maybe — I didn't fully notice until now:A2_R_MID_AWARE",
+        "answer=No, I was genuinely stretched thin|I'm not sure what more would have looked like:A2_R_MID_CAPACITY"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_ENTITLE",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "That's honest. When you think about what you were trying to get or protect today — did you feel like you deserved it, or were you just advocating for yourself?",
+      "options": [
+        "I deserved it — I'd done the work",
+        "I wasn't sure, but I pushed anyway",
+        "I was advocating, not demanding",
+        "Looking back, I might have been more focused on fairness than contribution"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D2_ENTITLE",
+      "parentId": "A2_Q_ENTITLE",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Looking back, I might have been more focused on fairness than contribution|I wasn't sure, but I pushed anyway:A2_R_ENTITLE_AWARE",
+        "answer=I deserved it — I'd done the work|I was advocating, not demanding:A2_R_ENTITLE_MODERATE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q_EXTRA",
+      "parentId": null,
+      "type": "question",
+      "text": "Outside of what you were asked or paid to do today — did you give anything extra?",
+      "options": [
+        "Yes — I taught, helped, or covered something without being asked",
+        "Somewhat — I did a bit more than required",
+        "Not really — I stayed within my lane",
+        "No — I was focused on surviving the day, not adding to it"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D3",
+      "parentId": "A2_Q_EXTRA",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — I taught, helped, or covered something without being asked|Somewhat — I did a bit more than required:BRIDGE_2_3_A",
+        "answer=Not really — I stayed within my lane|No — I was focused on surviving the day, not adding to it:BRIDGE_2_3_B"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_R_CONTRIB_STRONG",
+      "parentId": "A2_D2_CONTRIB",
+      "type": "reflection",
+      "text": "Discretionary effort — help no one required you to give — is the most reliable signal of contribution orientation. You didn't help because it was owed. You helped because it was useful. That's Organizational Citizenship in its clearest form.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_R_CONTRIB_MODERATE",
+      "parentId": "A2_D2_CONTRIB",
+      "type": "reflection",
+      "text": "Responding when asked is different from anticipating — but it's still contribution. The fact that you made time, that you showed up for someone, matters. Not every act of giving needs to be unsolicited to count.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_R_MID_AWARE",
+      "parentId": "A2_D2_MID",
+      "type": "reflection",
+      "text": "You saw the gap between what you did and what was possible. That awareness — even in hindsight — is valuable. The question isn't judgment about today; it's: what would it have taken to step across that gap? Remember that for tomorrow.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_R_MID_CAPACITY",
+      "parentId": "A2_D2_MID",
+      "type": "reflection",
+      "text": "There are days where bandwidth is genuinely the constraint, not willingness. Protecting your capacity is also a form of stewardship — you can't contribute what you don't have. Just make sure 'stretched thin' doesn't become a default explanation.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_R_ENTITLE_AWARE",
+      "parentId": "A2_D2_ENTITLE",
+      "type": "reflection",
+      "text": "Noticing the fairness-vs-contribution gap is itself a sign of growth. Entitlement doesn't announce itself — it just quietly shifts your attention from 'what can I give?' to 'what do I deserve?'. The fact that you can see it is the first step.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_R_ENTITLE_MODERATE",
+      "parentId": "A2_D2_ENTITLE",
+      "type": "reflection",
+      "text": "Advocating for yourself isn't entitlement — healthy self-advocacy is necessary. The distinction is in the anchor: are you asking for recognition because you gave value, or because you feel the organization owes you? It's a fine line. Worth watching.",
+      "options": null,
+      "target": "A2_Q_EXTRA",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "BRIDGE_2_3_A",
+      "parentId": "A2_D3",
+      "type": "bridge",
+      "text": "You gave something today — whether to one person or to a team. Now the last question: who were you thinking about when you did?\n\nThe final axis is about radius — how wide your circle of concern actually stretched today.",
+      "options": null,
+      "target": "A3_OPEN",
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "BRIDGE_2_3_B",
+      "parentId": "A2_D3",
+      "type": "bridge",
+      "text": "Today was about getting through — which is sometimes all you can do. But there's a third dimension worth looking at: even on a hard day, whose wellbeing were you aware of beyond your own?\n\nThat's what we'll explore now.",
+      "options": null,
+      "target": "A3_OPEN",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A3_OPEN",
+      "parentId": null,
+      "type": "question",
+      "text": "Think about the biggest challenge or stress you experienced today. When you were in the middle of it — whose situation were you thinking about?",
+      "options": [
+        "Mainly mine — it was my problem and my stress",
+        "Mine and one specific person who was involved",
+        "The whole team — we were all in it",
+        "The person on the other end — a client, user, or stakeholder"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D1",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Mainly mine — it was my problem and my stress:A3_Q_SELF",
+        "answer=Mine and one specific person who was involved:A3_Q_DYADIC",
+        "answer=The whole team — we were all in it|The person on the other end — a client, user, or stakeholder:A3_Q_WIDE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "Staying in your own frame makes sense when the pressure is high. But stepping back — was there anyone today who was affected by the same challenge and you didn't fully register their experience?",
+      "options": [
+        "Yes — someone was clearly affected and I barely noticed",
+        "Probably — I was too focused on my part to look up",
+        "I noticed but didn't have bandwidth to address it",
+        "No — my situation was genuinely separate from others'"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D2_SELF",
+      "parentId": "A3_Q_SELF",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — someone was clearly affected and I barely noticed|Probably — I was too focused on my part to look up:A3_R_SELF_AWARE",
+        "answer=I noticed but didn't have bandwidth to address it:A3_R_SELF_STRETCH",
+        "answer=No — my situation was genuinely separate from others':A3_R_SELF_CONTEXT"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_DYADIC",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You were tracking one other person's experience. Did you actually do anything about it — or was awareness as far as it went?",
+      "options": [
+        "I took action — said something, helped, or checked in",
+        "I was aware but didn't act — didn't know how",
+        "I adjusted my own behavior because of what they were going through",
+        "Awareness was all I had to give — I was managing my own piece"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D2_DYADIC",
+      "parentId": "A3_Q_DYADIC",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I took action — said something, helped, or checked in|I adjusted my own behavior because of what they were going through:A3_R_DYADIC_ACTIVE",
+        "answer=I was aware but didn't act — didn't know how|Awareness was all I had to give — I was managing my own piece:A3_R_DYADIC_PASSIVE"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_WIDE",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You were holding the team or end user in mind. In that wider frame — did your choices today actually reflect that concern, or did the concern stay in your head?",
+      "options": [
+        "I made a decision today specifically because of how it would affect others",
+        "The concern shaped how I worked, even if it wasn't a specific decision",
+        "I thought about others but my actions were still mostly self-directed",
+        "Honestly, I'm not sure my actions matched my stated concern"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D2_WIDE",
+      "parentId": "A3_Q_WIDE",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=I made a decision today specifically because of how it would affect others|The concern shaped how I worked, even if it wasn't a specific decision:A3_R_WIDE_ALIGNED",
+        "answer=I thought about others but my actions were still mostly self-directed|Honestly, I'm not sure my actions matched my stated concern:A3_R_WIDE_GAP"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q_MEANING",
+      "parentId": null,
+      "type": "question",
+      "text": "Final question. At any point today, did you feel like what you were doing mattered beyond your own outcomes?",
+      "options": [
+        "Yes — I could see how my work connected to something larger",
+        "Briefly — there was a moment, but it passed",
+        "Not really — today felt pretty transactional",
+        "No, and I find that thought a bit uncomfortable"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D3",
+      "parentId": "A3_Q_MEANING",
+      "type": "decision",
+      "text": null,
+      "options": [
+        "answer=Yes — I could see how my work connected to something larger:SUMMARY_STRONG",
+        "answer=Briefly — there was a moment, but it passed:SUMMARY_MODERATE",
+        "answer=Not really — today felt pretty transactional|No, and I find that thought a bit uncomfortable:SUMMARY_LOW"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_R_SELF_AWARE",
+      "parentId": "A3_D2_SELF",
+      "type": "reflection",
+      "text": "You noticed the gap — that someone else was in the frame and you didn't see them clearly. That noticing is not failure; it's the beginning of a wider radius. Maslow's highest tier isn't selflessness — it's self-transcendence. You can't transcend a self you haven't recognized.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:selfcentric"
+    },
+
+    {
+      "id": "A3_R_SELF_STRETCH",
+      "parentId": "A3_D2_SELF",
+      "type": "reflection",
+      "text": "You saw others but couldn't reach them — capacity was real. There's a difference between self-centeredness and bandwidth limitation. The fact that you noticed their experience, even if you couldn't act, means your radius is wider than your resources allowed today.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:selfcentric"
+    },
+
+    {
+      "id": "A3_R_SELF_CONTEXT",
+      "parentId": "A3_D2_SELF",
+      "type": "reflection",
+      "text": "Some situations are genuinely solo — your problem, your terrain. That's legitimate. But it's worth asking periodically: is this actually isolated, or has my frame just narrowed? The wider question is for tomorrow, not a verdict on today.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:selfcentric"
+    },
+
+    {
+      "id": "A3_R_DYADIC_ACTIVE",
+      "parentId": "A3_D2_DYADIC",
+      "type": "reflection",
+      "text": "Awareness that moves into action is empathy in its most useful form. You weren't just observing someone else's experience — you let it change what you did. That's Batson's perspective-taking at work: not just imagining another's state, but being moved by it.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "A3_R_DYADIC_PASSIVE",
+      "parentId": "A3_D2_DYADIC",
+      "type": "reflection",
+      "text": "You held someone in awareness — and that's not nothing. The gap between seeing another's experience and acting on it is often just uncertainty: not knowing what to say, or whether it's your place. For tomorrow: what's the smallest thing you could have done? Usually it's smaller than we think.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "A3_R_WIDE_ALIGNED",
+      "parentId": "A3_D2_WIDE",
+      "type": "reflection",
+      "text": "Your radius of concern translated into actual choices today — not just intention. This is what Maslow meant by self-transcendence: not the erasure of self-interest, but the expansion of identity outward until 'my work' and 'our work' become the same thing.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "A3_R_WIDE_GAP",
+      "parentId": "A3_D2_WIDE",
+      "type": "reflection",
+      "text": "There's a common gap between who we believe ourselves to be — concerned, empathetic, team-oriented — and how that belief shapes our actual decisions. The gap isn't hypocrisy; it's just the distance between value and practice. Today, you noticed it. That's the starting point.",
+      "options": null,
+      "target": "A3_Q_MEANING",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "SUMMARY_STRONG",
+      "parentId": "A3_D3",
+      "type": "summary",
+      "text": "Today, you said it felt \"{A1_OPEN.answer}\".\n\nOn Agency: You showed {axis1.dominant} locus — {axis1.summary}.\n\nOn Contribution: You leaned toward {axis2.dominant} — {axis2.summary}.\n\nOn Radius: You held {axis3.dominant} — {axis3.summary}.\n\nAnd when you asked whether it mattered beyond yourself, you found an answer. That's not small. The days where we can see our work as part of something larger are the days that compound — into meaning, into skill, into who we're becoming.\n\nYou showed up today. Come back tomorrow.",
+      "options": null,
+      "target": "END",
+      "signal": "axis3:altrocentric",
+      "summary_templates": {
+        "axis1": {
+          "internal": "you located your agency even when the day pushed back",
+          "external": "circumstances took the wheel for stretches — and you noticed"
+        },
+        "axis2": {
+          "contribution": "giving oriented your interactions more than receiving",
+          "entitlement": "the fairness lens was sharper than the contribution lens today"
+        },
+        "axis3": {
+          "altrocentric": "your concern reached beyond yourself and shaped your choices",
+          "selfcentric": "your frame was narrow today — which is honest, and a place to grow from"
+        }
+      }
+    },
+
+    {
+      "id": "SUMMARY_MODERATE",
+      "parentId": "A3_D3",
+      "type": "summary",
+      "text": "Today, you said it felt \"{A1_OPEN.answer}\".\n\nOn Agency: You showed {axis1.dominant} locus — {axis1.summary}.\n\nOn Contribution: You leaned toward {axis2.dominant} — {axis2.summary}.\n\nOn Radius: You held {axis3.dominant} — {axis3.summary}.\n\nThere was a moment today where it mattered — where you saw the larger thing — and then it slipped. That's how it goes. Meaning isn't a sustained state; it's a series of moments you either notice or miss. You noticed one. That's worth keeping.",
+      "options": null,
+      "target": "END",
+      "signal": "axis3:selfcentric",
+      "summary_templates": {
+        "axis1": {
+          "internal": "you located your agency even when the day pushed back",
+          "external": "circumstances took the wheel for stretches — and you noticed"
+        },
+        "axis2": {
+          "contribution": "giving oriented your interactions more than receiving",
+          "entitlement": "the fairness lens was sharper than the contribution lens today"
+        },
+        "axis3": {
+          "altrocentric": "your concern reached beyond yourself and shaped your choices",
+          "selfcentric": "your frame was narrow today — which is honest, and a place to grow from"
+        }
+      }
+    },
+
+    {
+      "id": "SUMMARY_LOW",
+      "parentId": "A3_D3",
+      "type": "summary",
+      "text": "Today, you said it felt \"{A1_OPEN.answer}\".\n\nOn Agency: You showed {axis1.dominant} locus — {axis1.summary}.\n\nOn Contribution: You leaned toward {axis2.dominant} — {axis2.summary}.\n\nOn Radius: You held {axis3.dominant} — {axis3.summary}.\n\nToday felt transactional — or the question made you uncomfortable, which is more interesting than it sounds. Discomfort with meaning-questions usually means they're pulling on something real. The fact that you're here, doing this, at the end of a draining day, suggests you care more than today let you show.\n\nCome back tomorrow. See if the day opens a little wider.",
+      "options": null,
+      "target": "END",
+      "signal": "axis3:selfcentric",
+      "summary_templates": {
+        "axis1": {
+          "internal": "you located your agency even when the day pushed back",
+          "external": "circumstances took the wheel for stretches — and you noticed"
+        },
+        "axis2": {
+          "contribution": "giving oriented your interactions more than receiving",
+          "entitlement": "the fairness lens was sharper than the contribution lens today"
+        },
+        "axis3": {
+          "altrocentric": "your concern reached beyond yourself and shaped your choices",
+          "selfcentric": "your frame was narrow today — which is honest, and a place to grow from"
+        }
+      }
+    },
+
+    {
+      "id": "END",
+      "parentId": null,
+      "type": "end",
+      "text": "Good night.\n\nSee you tomorrow.",
+      "options": null,
+      "target": null,
+      "signal": null
+    }
+
+  ]
+}
